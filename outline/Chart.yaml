@@ -3,8 +3,8 @@ name: outline
 description: Simplified Helm chart for deploying the Outline knowledge base
 kubeVersion: ">=1.23.0"
 type: application
-version: 0.1.3
-appVersion: "0.87.4"
+version: 0.1.5
+appVersion: "0.1.5"
 keywords:
   - outline
   - wiki

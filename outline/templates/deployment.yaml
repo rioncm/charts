@@ -45,7 +45,7 @@ spec:
             - -c
             - |-
               set -e
-              yarn sequelize db:migrate --env={{ if eq $sslMode "disable" }}production-ssl-disabled{{ else }}production{{ end }}
+              node ./node_modules/.bin/sequelize-cli db:migrate --env={{ if eq $sslMode "disable" }}production-ssl-disabled{{ else }}production{{ end }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           envFrom:

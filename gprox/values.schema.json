@@ -181,7 +181,7 @@
       "properties": {
         "enabled": { "type": "boolean" },
         "minAvailable": { "type": ["integer", "string"] },
-        "maxUnavailable": { "type": ["integer", "string"] }
+        "maxUnavailable": { "type": ["integer", "string", "null"] }
       }
     },
     "nodeSelector": { "type": "object" },

@@ -6,3 +6,4 @@ reference/
 future-development/
 *.swp
 *.tmp
+Dockerfile

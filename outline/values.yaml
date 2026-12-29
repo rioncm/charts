@@ -86,6 +86,8 @@ secrets:
 
 # Outline requires DATABASE_URL, SECRET_KEY, and UTILS_SECRET to be supplied via existing secrets.
 database:
+  # Runs Sequelize migrations at startup using:
+  # node ./node_modules/.bin/sequelize-cli db:migrate --env=production
   initialize: true
   url: ""
   existingSecret: ""
@@ -139,6 +141,7 @@ rateLimiter:
   enabled: true
   requests: 1000
   durationWindow: 60
+  multiplier: 1
 
 extraEnv: []
 extraEnvFrom: []

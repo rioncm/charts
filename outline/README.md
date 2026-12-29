@@ -193,7 +193,7 @@ Consult `values.yaml` and `values.schema.json` for the full list of tunables and
 If `database.initialize: true` (default), the chart launches an init container that applies Outline's database schema using Sequelize migrations:
 
 ```
-yarn sequelize db:migrate --env=production
+node ./node_modules/.bin/sequelize-cli db:migrate --env=production
 ```
 
 When `database.sslMode` is set to `disable`, the init container automatically switches to `--env=production-ssl-disabled` so that migrations run without SSL. The PostgreSQL database itself must already exist; the job only applies schema updates. If you manage migrations externally, set `database.initialize: false` to skip the init container entirely.
@@ -597,7 +597,7 @@ kubectl logs -n outline-project deployment/outline-outline -c outline
 You can manually rerun the migrations:
 
 ```bash
-kubectl exec -n outline-project deployment/outline-outline -c outline -- yarn sequelize db:migrate --env=production
+kubectl exec -n outline-project deployment/outline-outline -c outline -- node ./node_modules/.bin/sequelize-cli db:migrate --env=production
 ```
 
 Add `--env=production-ssl-disabled` instead if you are running without PostgreSQL SSL (`database.sslMode: disable`).

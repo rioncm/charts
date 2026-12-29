@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=none
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -71,4 +72,7 @@ data:
   {{- end }}
   {{- if .Values.rateLimiter.durationWindow }}
   RATE_LIMITER_DURATION_WINDOW: {{ .Values.rateLimiter.durationWindow | quote }}
+  {{- end }}
+    {{- if .Values.rateLimiter.multiplier }}
+  RATE_LIMITER_MULTIPLIER: {{ .Values.rateLimiter.multiplier | quote }}
   {{- end }}

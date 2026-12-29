@@ -1,0 +1,43 @@
+replicaCount: 2
+
+image:
+  repository: phpmyadmin
+  tag: "5.2.3"
+  pullPolicy: IfNotPresent
+
+env:
+  - name: TZ
+    value: America/Los_Angeles
+  - name: PMA_HOST
+    value: mariadb.default.svc.cluster.local
+  - name: PMA_PORT
+    value: "3306"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: ""
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
+    traefik.ingress.kubernetes.io/router.tls: "true"
+  hosts:
+    - host: phpmyadmin.internal.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: phpmyadmin-tls
+      hosts:
+        - phpmyadmin.internal.example.com
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi

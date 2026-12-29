@@ -168,7 +168,10 @@
     "database": {
       "type": "object",
       "properties": {
-        "initialize": { "type": "boolean" },
+        "initialize": {
+          "type": "boolean",
+          "description": "When true, runs Sequelize migrations via: node ./node_modules/.bin/sequelize-cli db:migrate --env=production."
+        },
         "url": { "type": "string" },
         "existingSecret": { "type": "string" },
         "existingSecretKey": { "type": "string" },
@@ -273,7 +276,8 @@
       "properties": {
         "enabled": { "type": "boolean" },
         "requests": { "type": "integer" },
-        "durationWindow": { "type": "integer" }
+        "durationWindow": { "type": "integer" },
+        "multiplier": {"type": "integer"}
       }
     },
     "resources": {
